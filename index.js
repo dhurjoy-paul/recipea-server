@@ -65,6 +65,11 @@ async function run() {
     })
 
     // user related APIs
+    app.get('/users', async (req, res) => {
+      const result = await userCollection.find().toArray();
+      res.send(result);
+    })
+
     app.post('/users', async (req, res) => {
       const userInfo = req.body;
       const result = await userCollection.insertOne(userInfo);
