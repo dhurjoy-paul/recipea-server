@@ -95,10 +95,6 @@ async function run() {
 run().catch(console.dir);
 
 // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-app.get('/', (req, res) => {
-  res.send('Recipea Server is cooking')
-});
+app.get('/', (req, res) => { res.send('Recipea Server is cooking') });
 
-app.listen(port, () => {
-  console.log(`Recipea Server is running on port ${port}`)
-})
+app.listen(port, () => console.log(`Recipea Server is running on port ${port}`))
