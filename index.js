@@ -24,6 +24,7 @@ async function run() {
     await client.connect();
 
     const recipeCollection = client.db('recipeDB').collection('recipes')
+    const userCollection = client.db('recipeDB').collection('users')
 
     app.get('/recipes', async (req, res) => {
       const result = await recipeCollection.find().toArray();
@@ -50,7 +51,7 @@ async function run() {
       const options = { upsert: true };
       const updatedRecipe = req.body;
       const updateDoc = {
-        $set: { updatedRecipe }
+        $set: { ...updatedRecipe }
       };
       const result = await recipeCollection.updateOne(filter, updateDoc, options);
       res.send(result);
@@ -63,7 +64,12 @@ async function run() {
       res.send(result);
     })
 
-
+    // user related APIs
+    app.post('/users', async (req, res) => {
+      const userInfo = req.body;
+      const result = await userCollection.insertOne(userInfo);
+      res.send(result);
+    })
 
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. Connected to MongoDB!");
