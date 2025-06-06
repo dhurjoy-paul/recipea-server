@@ -29,8 +29,15 @@ async function run() {
     // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
     // recipe related APIs
+    // app.get('/recipes', async (req, res) => {
+    //   const result = await recipeCollection.find().toArray();
+    //   res.send(result);
+    // })
+
     app.get('/recipes', async (req, res) => {
-      const result = await recipeCollection.find().toArray();
+      const uid = req.query.userId;
+      const query = uid ? { userId: uid } : {};
+      const result = await recipeCollection.find(query).toArray();
       res.send(result);
     })
 
