@@ -28,12 +28,6 @@ async function run() {
     const userCollection = client.db('recipeDB').collection('users')
     // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
-    // recipe related APIs
-    // app.get('/recipes', async (req, res) => {
-    //   const result = await recipeCollection.find().toArray();
-    //   res.send(result);
-    // })
-
     app.get('/recipes', async (req, res) => {
       const uid = req.query.userId;
       const query = uid ? { userId: uid } : {};
@@ -66,6 +60,19 @@ async function run() {
       const result = await recipeCollection.updateOne(filter, updateDoc, options);
       res.send(result);
     })
+
+    app.patch('/recipes/:id/like', async (req, res) => {
+      const { userId } = req.body;
+      const recipeId = req.params.id;
+      const recipe = await recipeCollection.findOne({ _id: new ObjectId(recipeId) });
+
+      if (recipe.userId === userId) return res.status(403).send({ message: "You can't like your own recipe." })
+
+      const filter = { _id: new ObjectId(recipeId) };
+      const updateDoc = { $inc: { likeCount: 1 } };
+      const result = await recipeCollection.updateOne(filter, updateDoc);
+      res.send(result);
+    });
 
     app.delete('/recipes/:id', async (req, res) => {
       const id = req.params.id;
