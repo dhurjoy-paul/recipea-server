@@ -1,7 +1,7 @@
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -21,7 +21,7 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-    client.connect();
+    // await client.connect();
 
     // MongoDB Collections
     const recipeCollection = client.db('recipeDB').collection('recipes')
@@ -110,8 +110,8 @@ async function run() {
     })
     // -=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 
-    await client.db("admin").command({ ping: 1 });
-    console.log("Pinged your deployment. Connected to MongoDB!");
+    // await client.db("admin").command({ ping: 1 });
+    // console.log("Pinged your deployment. Connected to MongoDB!");
   } catch (err) {
     console.error("❌ MongoDB connection failed:", err);
   } finally {
